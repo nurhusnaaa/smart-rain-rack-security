@@ -1,0 +1,31 @@
+{
+  "m2m:acp": {
+    "rn": "acp_rack",
+    "pv": {
+      "acr": [
+        {
+          "acor": [
+            "CRack"
+          ],
+          "acop": 3
+        },
+        {
+          "acor": [
+            "CAdmin"
+          ],
+          "acop": 63
+        }
+      ]
+    },
+    "pvs": {
+      "acr": [
+        {
+          "acor": [
+            "CAdmin"
+          ],
+          "acop": 63
+        }
+      ]
+    }
+  }
+}

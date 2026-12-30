@@ -1,0 +1,823 @@
+[
+    {
+        "id": "348b9681a086cc46",
+        "type": "tab",
+        "label": "Smart Rain Rack",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b4d5edebaa97cae4",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "a2a010b27077f181",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto - Smart Rain Rack",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "33fc0936a85075f7",
+        "type": "ui_tab",
+        "name": "Smart Rain Rack",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b2c57c1c30832c90",
+        "type": "ui_group",
+        "name": "Sensor Readings",
+        "tab": "33fc0936a85075f7",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "028f47d24d44a7c6",
+        "type": "serial-port",
+        "name": "ESP32 COM5",
+        "serialport": "COM5",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "c9e15567d092d87c",
+        "type": "tls-config",
+        "name": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "ca-crt.pem",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "sec_tab",
+        "type": "ui_tab",
+        "name": "Security",
+        "icon": "security",
+        "order": 2
+    },
+    {
+        "id": "sec_grp",
+        "type": "ui_group",
+        "name": "Security alerts",
+        "tab": "sec_tab",
+        "order": 1,
+        "disp": true,
+        "width": "16"
+    },
+    {
+        "id": "380168888849c9ba",
+        "type": "mqtt in",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "topic": "smartRainRack/telemetry",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a2a010b27077f181",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "080472616ca85d84"
+            ]
+        ]
+    },
+    {
+        "id": "080472616ca85d84",
+        "type": "json",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 330,
+        "y": 160,
+        "wires": [
+            [
+                "58f8a2ace618222c",
+                "5ca748610b39c620",
+                "72a5daa0a19249ce"
+            ]
+        ]
+    },
+    {
+        "id": "92f21930840c0be6",
+        "type": "debug",
+        "z": "348b9681a086cc46",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "62efb9c4f2e57056",
+        "type": "http request",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://127.0.0.1:7579/Mobius/rainrack/telemetry",
+        "tls": "c9e15567d092d87c",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 870,
+        "y": 80,
+        "wires": [
+            [
+                "92f21930840c0be6"
+            ]
+        ]
+    },
+    {
+        "id": "8781ed48dedf5556",
+        "type": "ui_gauge",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "group": "b2c57c1c30832c90",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Rain Sensor Value",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 850,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "58f8a2ace618222c",
+        "type": "change",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.rain_value",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 640,
+        "y": 200,
+        "wires": [
+            [
+                "8781ed48dedf5556"
+            ]
+        ]
+    },
+    {
+        "id": "5ca748610b39c620",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Prepare Mobius CIN",
+        "func": "msg.headers = {\n    \"X-M2M-Origin\": \"CRack\",\n    \"X-M2M-RI\": \"rainrack-\" + Date.now(),\n    \"X-M2M-RVI\": \"3\",\n    \"Content-Type\": \"application/json;ty=4\",\n    \"Accept\": \"application/json\"\n};\n\nmsg.payload = {\n    \"m2m:cin\": {\n        \"con\": msg.payload\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 80,
+        "wires": [
+            [
+                "62efb9c4f2e57056"
+            ]
+        ]
+    },
+    {
+        "id": "90b074bb28c36bb0",
+        "type": "ui_text",
+        "z": "348b9681a086cc46",
+        "group": "b2c57c1c30832c90",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Rain Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 790,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "72a5daa0a19249ce",
+        "type": "change",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.rain_status",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 580,
+        "y": 420,
+        "wires": [
+            [
+                "90b074bb28c36bb0"
+            ]
+        ]
+    },
+    {
+        "id": "aa503a472ba02dc2",
+        "type": "serial in",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "serial": "028f47d24d44a7c6",
+        "x": 90,
+        "y": 60,
+        "wires": [
+            [
+                "8b3bcc906a03058c",
+                "sec_fw"
+            ]
+        ]
+    },
+    {
+        "id": "8b3bcc906a03058c",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Parse ESP32 Reading",
+        "func": "const line = String(msg.payload).trim();\nconst match = line.match(/^Rain Sensor Value:\\s*(\\d+)\\s*\\|\\s*(RAIN|NO RAIN)\\s*\\|\\s*BUZZER:\\s*(ON|OFF)\\s*\\|\\s*RACK:\\s*(IN|OUT)$/);\nif (!match) return null;\n\nmsg.payload = {\n    rain_value: Number(match[1]),\n    rain_status: match[2],\n    buzzer_status: match[3],\n    rack_status: match[4]\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 60,
+        "wires": [
+            [
+                "5ca748610b39c620",
+                "58f8a2ace618222c",
+                "72a5daa0a19249ce",
+                "dcdf94d62c349d47",
+                "64fdd0a3da7403a9"
+            ]
+        ]
+    },
+    {
+        "id": "dcdf94d62c349d47",
+        "type": "change",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.buzzer_status",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 500,
+        "wires": [
+            [
+                "7c13a83a9a3400f7"
+            ]
+        ]
+    },
+    {
+        "id": "7c13a83a9a3400f7",
+        "type": "ui_text",
+        "z": "348b9681a086cc46",
+        "group": "b2c57c1c30832c90",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Buzzer Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 720,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "64fdd0a3da7403a9",
+        "type": "change",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.rack_status",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 460,
+        "y": 580,
+        "wires": [
+            [
+                "638e82704fe111cd"
+            ]
+        ]
+    },
+    {
+        "id": "638e82704fe111cd",
+        "type": "ui_text",
+        "z": "348b9681a086cc46",
+        "group": "b2c57c1c30832c90",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Rack Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 670,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "sec_tick",
+        "type": "inject",
+        "z": "348b9681a086cc46",
+        "name": "every 2 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "once": true,
+        "onceDelay": "1",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 780,
+        "wires": [
+            [
+                "sec_read"
+            ]
+        ]
+    },
+    {
+        "id": "sec_read",
+        "type": "file in",
+        "z": "348b9681a086cc46",
+        "name": "Mosquitto log",
+        "filename": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\log\\mosquitto.log",
+        "filenameType": "str",
+        "format": "utf8",
+        "x": 320,
+        "y": 780,
+        "wires": [
+            [
+                "sec_mqtt",
+                "7ba942d9ef37b968"
+            ]
+        ]
+    },
+    {
+        "id": "sec_mqtt",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "MQTT rejections",
+        "func": "// Alert only on new rejection lines in the Mosquitto log\nconst lines = msg.payload.split('\\n').filter(Boolean);\nconst seen = context.get('seen');\ncontext.set('seen', lines.length);\nif (seen === undefined || lines.length < seen) return null;\nconst bad = /OpenSSL Error|certificate verify failed|not authori[sz]ed|Denied/i;\nconst out = lines.slice(seen).filter(l => bad.test(l) && !l.includes('unexpected eof'))\n    .map(l => ({ payload: { source: 'MQTT', message: l.replace(/^\\d+:\\s*/, '').trim() } }));\nreturn [out];\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 780,
+        "wires": [
+            [
+                "sec_store"
+            ]
+        ]
+    },
+    {
+        "id": "sec_fw",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Firmware rejections",
+        "func": "const line = String(msg.payload).trim();\nif (!line.includes('Update rejected')) return null;\nreturn { payload: { source: 'Firmware', message: line } };\n",
+        "outputs": 1,
+        "x": 520,
+        "y": 840,
+        "wires": [
+            [
+                "sec_store"
+            ]
+        ]
+    },
+    {
+        "id": "sec_store",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Save alert",
+        "func": "const a = msg.payload;\nconst list = flow.get('alerts') || [];\nlist.unshift({ time: new Date().toLocaleTimeString(), source: a.source, message: a.message });\nflow.set('alerts', list.slice(0, 20));\nconst total = (flow.get('total') || 0) + 1;\nflow.set('total', total);\nreturn [{ payload: list.slice(0, 20) }, { payload: a.source + ': ' + a.message }, { payload: total }];\n",
+        "outputs": 3,
+        "x": 720,
+        "y": 810,
+        "wires": [
+            [
+                "sec_table"
+            ],
+            [
+                "sec_toast"
+            ],
+            [
+                "sec_count"
+            ]
+        ]
+    },
+    {
+        "id": "sec_count",
+        "type": "ui_text",
+        "z": "348b9681a086cc46",
+        "group": "sec_grp",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Total alerts",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 930,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "sec_table",
+        "type": "ui_template",
+        "z": "348b9681a086cc46",
+        "group": "sec_grp",
+        "name": "Alert table",
+        "order": 2,
+        "width": "16",
+        "height": "8",
+        "format": "<table style=\"width:100%; text-align:left\">\n  <tr><th>Time</th><th>Source</th><th>What happened</th></tr>\n  <tr ng-repeat=\"a in msg.payload track by $index\">\n    <td>{{a.time}}</td><td>{{a.source}}</td><td>{{a.message}}</td>\n  </tr>\n</table>",
+        "storeOutMessages": true,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 930,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sec_toast",
+        "type": "ui_toast",
+        "z": "348b9681a086cc46",
+        "position": "top right",
+        "displayTime": "5",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "topic": "Security alert",
+        "name": "Popup",
+        "x": 910,
+        "y": 810,
+        "wires": []
+    },
+    {
+        "id": "sec_u",
+        "type": "inject",
+        "z": "348b9681a086cc46",
+        "name": "Run update (u)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "payload": "u",
+        "payloadType": "str",
+        "x": 140,
+        "y": 900,
+        "wires": [
+            [
+                "afe23e06cd89d953"
+            ]
+        ]
+    },
+    {
+        "id": "afe23e06cd89d953",
+        "type": "serial out",
+        "z": "348b9681a086cc46",
+        "name": "",
+        "serial": "028f47d24d44a7c6",
+        "x": 360,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "mob_tick",
+        "type": "inject",
+        "z": "348b9681a086cc46",
+        "name": "every 5 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "once": true,
+        "onceDelay": "1",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 1040,
+        "wires": [
+            [
+                "mob_pick"
+            ]
+        ]
+    },
+    {
+        "id": "mob_pick",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Today's log",
+        "func": "// Today's Mobius access log (named by date)\nconst d = new Date();\nconst day = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');\nmsg.filename = 'C:\\\\Users\\\\msi RTX\\\\Mobius\\\\log\\\\access-' + day + '.log';\nreturn msg;\n",
+        "outputs": 1,
+        "x": 300,
+        "y": 1040,
+        "wires": [
+            [
+                "mob_read"
+            ]
+        ]
+    },
+    {
+        "id": "mob_read",
+        "type": "file in",
+        "z": "348b9681a086cc46",
+        "name": "Mobius access log",
+        "filename": "filename",
+        "filenameType": "msg",
+        "format": "utf8",
+        "x": 490,
+        "y": 1040,
+        "wires": [
+            [
+                "mob_scan"
+            ]
+        ]
+    },
+    {
+        "id": "mob_scan",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Mobius rejections",
+        "func": "// Alert only on new 403 lines\nconst lines = msg.payload.split('\\n').filter(Boolean);\nconst last = context.get('last');\ncontext.set('last', { file: msg.filename, count: lines.length });\nif (!last) return null;\nconst start = (last.file === msg.filename && lines.length >= last.count) ? last.count : 0;\nconst out = [];\nfor (const l of lines.slice(start)) {\n    const m = l.match(/\"(\\w+) (\\S+) HTTP[^\"]*\" 403 /);\n    if (m) out.push({ payload: { source: 'Mobius', message: 'Access denied (403): ' + m[1] + ' ' + m[2] } });\n}\nreturn [out];\n",
+        "outputs": 1,
+        "x": 700,
+        "y": 1040,
+        "wires": [
+            [
+                "sec_store"
+            ]
+        ]
+    },
+    {
+        "id": "7ba942d9ef37b968",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "MQTT connection rate",
+        "func": "\nconst lines = String(msg.payload || \"\").split(/\\r?\\n/);\nlet s = context.get(\"state\");\n\nif (!s) {\n    s = { seen: lines.length, start: Date.now(), count: 0, history: [] };\n    context.set(\"state\", s);\n    return null;\n}\n\nif (lines.length < s.seen) s.seen = 0; // handle a cleared or rotated log\nconst fresh = lines.slice(s.seen);\ns.seen = lines.length;\ns.count += fresh.filter(line => /New client connected/i.test(line)).length;\n\nif (Date.now() - s.start < 10000) {\n    context.set(\"state\", s);\n    return null;\n}\n\nconst count = s.count;\nconst history = s.history;\nlet alert = null;\n\nif (history.length >= 30) {\n    const average = history.reduce((a, b) => a + b, 0) / history.length;\n    const variance = history.reduce((a, b) => a + (b - average) ** 2, 0) / history.length;\n    const sd = Math.max(1, Math.sqrt(variance));\n\n    if (count >= 10 && count > average + 3 * sd) {\n        alert = {\n            payload: {\n                source: \"MQTT rate\",\n                message: `Unusual MQTT connection rate: ${count} new clients in 10 seconds (average ${average.toFixed(1)})`\n            }\n        };\n    } else {\n        history.push(count);\n        if (history.length > 30) history.shift();\n    }\n} else {\n    history.push(count);\n}\n\ns.history = history;\ns.start = Date.now();\ns.count = 0;\ncontext.set(\"state\", s);\nreturn alert;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 680,
+        "wires": [
+            [
+                "sec_store"
+            ]
+        ]
+    },
+    {
+        "id": "2b5f41378bac0b1a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.1.1"
+        }
+    }
+]
