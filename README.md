@@ -18,17 +18,17 @@ An ESP32 reads a rain sensor, moves the cloth rack under cover and sounds a buzz
 
 ## Setup
 
-1. Make your own certificates and put them in `gateway/mosquitto/config/certs`: `ca.crt`, `server.crt`, `server.key` and `crl.pem`.
+1. Make your own certificates and put them in `gateway/mosquitto/config/certs`: `ca.crt`, `server.crt`, `server.key`, `crl.pem`, and a `.crt` and `.key` file for `rack-a` and `nodered`.
 2. In `gateway`, run `docker compose up -d`.
-3. Import `node-red/smart-rain-rack-flows.json` into Node-RED. It needs `node-red-dashboard` and `node-red-node-serialport`. Change the log file paths and the COM port to match your computer.
+3. Import `node-red/smart-rain-rack-flows.json` into Node-RED. It needs `node-red-dashboard` and `node-red-node-serialport`. Change the certificate paths, log file paths and COM port to match your computer.
 4. In `firmware/SmartRainRack_OTA`, copy `secrets.h.example` to `secrets.h` and fill in your Wi-Fi details. Add your own `public_key.h`.
 5. Use ESP32 board package 3.3.8 or newer. Versions 3.3.5 to 3.3.7 have an error that turns off the update signature check.
 
 ## Known limits
 
-- The ESP32 sends its readings through USB, not MQTT.
+- The ESP32 sends its readings to the gateway through USB. Node-RED then publishes them through MQTT over TLS on port 8883.
 - Mobius uses HTTPS but does not check client certificates.
-- The dashboard has one admin account.
+- The dashboard has one admin account. The Node-RED editor has an admin and a read-only viewer.
 
 ## Not included
 

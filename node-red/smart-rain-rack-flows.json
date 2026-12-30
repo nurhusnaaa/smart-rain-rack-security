@@ -107,12 +107,12 @@
     {
         "id": "a2a010b27077f181",
         "type": "mqtt-broker",
-        "name": "Local Mosquitto - Smart Rain Rack",
+        "name": "Secure Mosquitto (nodered)",
         "broker": "127.0.0.1",
-        "port": 1883,
+        "port": 8883,
         "clientid": "",
         "autoConnect": true,
-        "usetls": false,
+        "usetls": true,
         "protocolVersion": 4,
         "keepalive": 60,
         "cleansession": true,
@@ -133,7 +133,8 @@
         "willPayload": "",
         "willMsg": {},
         "userProps": "",
-        "sessionExpiry": ""
+        "sessionExpiry": "",
+        "tls": "tls_nodered"
     },
     {
         "id": "33fc0936a85075f7",
@@ -208,8 +209,8 @@
         "id": "380168888849c9ba",
         "type": "mqtt in",
         "z": "348b9681a086cc46",
-        "name": "",
-        "topic": "smartRainRack/telemetry",
+        "name": "Secure MQTT in",
+        "topic": "smartRainRack/rack-a/telemetry",
         "qos": "0",
         "datatype": "auto-detect",
         "broker": "a2a010b27077f181",
@@ -237,9 +238,7 @@
         "y": 160,
         "wires": [
             [
-                "58f8a2ace618222c",
-                "5ca748610b39c620",
-                "72a5daa0a19249ce"
+                "mq_check"
             ]
         ]
     },
@@ -438,11 +437,7 @@
         "y": 60,
         "wires": [
             [
-                "5ca748610b39c620",
-                "58f8a2ace618222c",
-                "72a5daa0a19249ce",
-                "dcdf94d62c349d47",
-                "64fdd0a3da7403a9"
+                "mq_out"
             ]
         ]
     },
@@ -819,5 +814,128 @@
             "node-red-dashboard": "3.6.6",
             "node-red-node-serialport": "2.1.1"
         }
+    },
+    {
+        "id": "tls_racka",
+        "type": "tls-config",
+        "name": "rack-a certificate",
+        "cert": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\rack-a.crt",
+        "key": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\rack-a.key",
+        "ca": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\ca.crt",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "tls_nodered",
+        "type": "tls-config",
+        "name": "nodered certificate",
+        "cert": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\nodered.crt",
+        "key": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\nodered.key",
+        "ca": "C:\\Users\\msi RTX\\SmartRainRack\\mosquitto\\config\\certs\\ca.crt",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "br_racka",
+        "type": "mqtt-broker",
+        "name": "Secure Mosquitto (rack-a)",
+        "broker": "127.0.0.1",
+        "port": 8883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": "",
+        "tls": "tls_racka"
+    },
+    {
+        "id": "mq_out",
+        "type": "mqtt out",
+        "z": "348b9681a086cc46",
+        "name": "Secure MQTT out",
+        "topic": "smartRainRack/rack-a/telemetry",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "br_racka",
+        "x": 540,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "mq_check",
+        "type": "function",
+        "z": "348b9681a086cc46",
+        "name": "Check reading",
+        "func": "// Ignore anything that is not a proper rack reading\nconst p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nif (!Number.isInteger(p.rain_value) || p.rain_value < 0 || p.rain_value > 4095) return null;\nif (!['RAIN', 'NO RAIN'].includes(p.rain_status)) return null;\nif (!['ON', 'OFF'].includes(p.buzzer_status)) return null;\nif (!['IN', 'OUT'].includes(p.rack_status)) return null;\nreturn { payload: { rain_value: p.rain_value, rain_status: p.rain_status, buzzer_status: p.buzzer_status, rack_status: p.rack_status } };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 130,
+        "wires": [
+            [
+                "5ca748610b39c620",
+                "58f8a2ace618222c",
+                "72a5daa0a19249ce",
+                "dcdf94d62c349d47",
+                "64fdd0a3da7403a9"
+            ]
+        ]
+    },
+    {
+        "id": "privacy_note",
+        "type": "ui_template",
+        "z": "348b9681a086cc46",
+        "group": "b2c57c1c30832c90",
+        "name": "Privacy notice",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"font-size:13px\">Privacy notice: this dashboard stores rack data for 30 days.</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 640,
+        "wires": [
+            []
+        ]
     }
 ]

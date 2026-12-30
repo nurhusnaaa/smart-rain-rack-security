@@ -2,3 +2,5 @@ user rack-a
 topic readwrite smartRainRack/rack-a/#
 user rack-b
 topic readwrite smartRainRack/rack-b/#
+user nodered
+topic read smartRainRack/#
