@@ -28,6 +28,7 @@ An ESP32 reads a rain sensor, moves the cloth rack under cover and sounds a buzz
 
 - The ESP32 sends its readings to the gateway through USB. Node-RED then publishes them through MQTT over TLS on port 8883.
 - Mobius uses HTTPS but does not check client certificates.
+- The update signature check needs more testing. In later tests, a changed file was rejected by the firmware image check instead.
 - The dashboard has one admin account. The Node-RED editor has an admin and a read-only viewer.
 
 ## Not included
